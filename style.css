@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&family=Permanent+Marker&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a1f;
+  padding: 40px 16px;
+  font-family: 'Inter', sans-serif;
+  color: #1f1f24;
+}
+
+.paper {
+  max-width: 760px;
+  margin: auto;
+  background: #f7f5f2;
+  padding: 80px 40px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+/* subtle paper grain */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 400;
+}
+
+.handwritten {
+  font-family: 'Permanent Marker', cursive;
+  color: #7c7cff;
+  margin-top: 6px;
+  transform: rotate(-2deg);
+}
+
+section {
+  margin-top: 60px;
+}
+
+.note p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+mark {
+  background: #fff2a8;
+  padding: 2px 6px;
+}
+
+.about p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.faded {
+  color: #666;
+}
+
+.scribble span {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.now p {
+  font-style: italic;
+  line-height: 1.9;
+}
+
+.projects h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+}
+
+.cutout {
+  background: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px dashed #b4b4ff;
+}
+
+.cutout h3 {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.identity p {
+  margin-bottom: 16px;
+  line-height: 1.9;
+}
+
+.highlight {
+  background: #e8ebff;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.contact {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.contact a {
+  text-decoration: none;
+  color: #5b5bff;
+  font-weight: 400;
+}
+/* torn paper effect */
+.torn {
+  position: relative;
+  background: #fff;
+  padding: 40px 30px;
+  margin-top: 100px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.torn::before,
+.torn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-size: 24px 14px;
+}
+
+.torn::before {
+  top: -14px;
+  background-image:
+    linear-gradient(135deg, transparent 75%, #fff 75%),
+    linear-gradient(225deg, transparent 75%, #fff 75%);
+  background-position: left top;
+}
+
+.torn::after {
+  bottom: -14px;
+  background-image:
+    linear-gradient(45deg, transparent 75%, #fff 75%),
+    linear-gradient(315deg, transparent 75%, #fff 75%);
+}
+
+/* confirmation text */
+.confirmation {
+  margin-top: 14px;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 0.9rem;
+  color: #7c7cff;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* show after submit (Formspree redirects back) */
+form:has(button:active) .confirmation {
+  opacity: 1;
+}
